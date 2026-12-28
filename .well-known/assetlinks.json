@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "online.orgculture.media.web",
+      "sha256_cert_fingerprints": [
+        "B8:64:33:F1:D4:A8:30:24:CA:13:45:82:D5:2C:34:A9:54:D8:0E:8D:DB:B2:DF:3E:30:F7:B8:DD:30:31:EF:2C"
+      ]
+    }
+  }
+]
