@@ -1,7 +1,7 @@
 'use strict';
-const CACHE='pwa-media-2',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
+const CACHE='pwa-media-3',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
 const pages=new Set(["/", "/en/"]);
-const fixed=['/pwa-192.png','/pwa-512.png','/app.webmanifest','/mobile-register.js'];
+const fixed=['/assets/developer-credit.css','/assets/developer-credit.js','/pwa-192.png','/pwa-512.png','/app.webmanifest','/mobile-register.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
  await c.addAll(fixed);
