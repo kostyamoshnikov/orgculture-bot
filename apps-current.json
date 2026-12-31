@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "apps": [
     {
       "key": "MEDIA",
-      "file": "MEDIA-2.0.1.apk",
+      "file": "MEDIA-2.0.2.apk",
       "package": "online.orgculture.media.web",
-      "versionName": "2.0.1",
-      "versionCode": 3,
-      "bytes": 3433578,
-      "sha256": "875e1dcba08d1577fb027a89811a2a6377cc3a6bd64d28cf6302e8a35f7d0177",
-      "previousFile": "MEDIA-2.0.apk"
+      "versionName": "2.0.2",
+      "versionCode": 4,
+      "bytes": 3437674,
+      "sha256": "86262d8eb74d3f51d365fafd8ef18136a083089738d0e440b9e8c8557fcc1805",
+      "previousFile": "MEDIA-2.0.1.apk"
     }
   ]
 }
