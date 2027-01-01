@@ -62,3 +62,8 @@ footer{padding:1.25rem 0;border-top:1px solid var(--line);font-size:.9rem;gap:2r
 }
 @media(max-width:780px) and (max-height:649px){figure{display:none}}
 nav span{display:inline-flex}
+
+/* Keep footer links in view above the fixed Telegram shortcut. */
+footer:has(>[data-orgculture-credit]){flex-wrap:wrap;row-gap:.5rem}
+footer>[data-legal-links]{display:flex;flex:0 1 100%;min-width:0;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;justify-content:center}
+footer>[data-legal-links]>a:first-child{width:auto;margin-inline:0}
