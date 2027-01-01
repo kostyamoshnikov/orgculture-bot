@@ -1,10 +1,10 @@
 'use strict';
-const CACHE='pwa-media-6',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
+const CACHE='pwa-media-7',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
 const pages=new Set(["/", "/en/"]);
 const fixed=['/page-reader.js','/legal.html','/legal-en.html','/assets/developer-credit.css','/assets/developer-credit.js','/pwa-192.png','/pwa-512.png','/app.webmanifest','/mobile-register.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- await c.addAll(fixed);
+ await c.addAll(fixed.map(path=>path==='/page-reader.js'?new Request(path,{cache:'reload'}):path));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -18,7 +18,7 @@ self.addEventListener('fetch',event=>{
  if(!asset&&!publicHome&&!(r.mode==='navigate'&&u.pathname==='/'))return;
  event.respondWith((async()=>{
   try{
-   const result=await fetch(r);
+   const result=u.pathname==='/page-reader.js'?await fetch(r,{cache:'no-cache'}):await fetch(r);
    if((asset||publicHome)&&result.status===200&&!result.redirected&&result.type==='basic'&&!/private|no-store/i.test(result.headers.get('cache-control')||'')){
      try{await (await caches.open(CACHE)).put(r,result.clone())}catch{}
    }
